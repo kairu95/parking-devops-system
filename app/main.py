@@ -1,7 +1,15 @@
+import os
 from flask import Flask, request, jsonify
+from dotenv import load_dotenv
 from parking import get_slots, park, leave
 
+load_dotenv()
+
 app = Flask(__name__)
+
+HOST = os.getenv("FLASK_HOST")
+PORT = int(os.getenv("FLASK_PORT"))
+DEBUG = os.getenv("DEBUG") == "True"
 
 @app.route("/")
 def home():
@@ -22,4 +30,4 @@ def leave_car():
     return jsonify(leave(slot_number))
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host=HOST, port=PORT, debug=DEBUG)
